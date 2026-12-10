@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운정 경리 채용 대시보드</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f6f9;
+margin:0;
+padding:15px;
+}
+
+h1{
+text-align:center;
+color:#03c75a;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:12px;
+margin-bottom:12px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+a{
+display:block;
+text-decoration:none;
+background:#03c75a;
+color:white;
+padding:10px;
+margin-top:10px;
+border-radius:8px;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🏢 운정 경리 채용 대시보드</h1>
+
+<div class="card">
+<h3>워크넷</h3>
+<p>파주시 경리·사무보조 채용 검색</p>
+<a href="https://www.work24.go.kr" target="_blank">
+바로가기
+</a>
+</div>
+
+<div class="card">
+<h3>사람인</h3>
+<p>운정·야당·목동동 경리 채용</p>
+<a href="https://www.saramin.co.kr" target="_blank">
+바로가기
+</a>
+</div>
+
+<div class="card">
+<h3>잡코리아</h3>
+<p>아파트 경리 / 관리사무소</p>
+<a href="https://www.jobkorea.co.kr" target="_blank">
+바로가기
+</a>
+</div>
+
+<div class="card">
+<h3>오늘 확인할 키워드</h3>
+<ul>
+<li>아파트 경리</li>
+<li>관리사무소 경리</li>
+<li>사무보조</li>
+<li>경리주임</li>
+<li>회계경리</li>
+</ul>
+</div>
+
+</body>
+</html>
