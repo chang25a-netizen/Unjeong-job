@@ -7,64 +7,229 @@
 
 <style>
 body{
-font-family:sans-serif;
-max-width:900px;
-margin:auto;
-padding:20px;
-background:#f4f6f9;
+    margin:0;
+    padding:20px;
+    background:#f4f6f9;
+    font-family:'Malgun Gothic',sans-serif;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#03c75a;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:25px;
+}
+
+.today{
+    background:#fff8e1;
+    border:2px solid #ffd54f;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.today h2{
+    margin-top:0;
+    color:#e65100;
 }
 
 .card{
-background:white;
-padding:20px;
-margin-bottom:15px;
-border-radius:12px;
-box-shadow:0 2px 8px rgba(0,0,0,.1);
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.button-group{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
 }
 
 .btn{
-display:block;
-background:#03c75a;
-color:white;
-text-decoration:none;
-padding:12px;
-border-radius:8px;
-text-align:center;
-margin-top:10px;
+    flex:1;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    padding:14px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+/* 색상 */
+
+.khma{
+    background:#1f3b73;
+}
+
+.jobkorea{
+    background:#0066cc;
+}
+
+.saramin{
+    background:#00c7b1;
+}
+
+.worknet{
+    background:#f28c00;
+}
+
+.info{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.footer{
+    text-align:center;
+    color:#777;
+    margin-top:20px;
 }
 </style>
 </head>
 
 <body>
 
+<div class="container">
+
 <h1>🏢 운정 경리 채용 대시보드</h1>
+
+<div class="subtitle">
+파주시 · 운정신도시 · 야당동 · 목동동
+</div>
+
+<div class="today">
+<h2>🔥 오늘 바로 확인</h2>
+
+<div class="button-group">
+
+<a class="btn khma"
+href="https://www.khma.org"
+target="_blank">
+대한주택관리사협회
+</a>
+
+<a class="btn jobkorea"
+href="https://www.jobkorea.co.kr"
+target="_blank">
+잡코리아
+</a>
+
+</div>
+</div>
 
 <div class="card">
 <h2>① 대한주택관리사협회</h2>
-<a class="btn" href="https://www.khma.org" target="_blank">
-대한주택관리사협회
+
+<div class="button-group">
+<a class="btn khma"
+href="https://www.khma.org"
+target="_blank">
+아파트 경리
 </a>
+
+<a class="btn khma"
+href="https://www.khma.org"
+target="_blank">
+사무보조
+</a>
+</div>
 </div>
 
 <div class="card">
 <h2>② 잡코리아</h2>
-<a class="btn" href="https://www.jobkorea.co.kr" target="_blank">
-잡코리아
+
+<div class="button-group">
+<a class="btn jobkorea"
+href="https://www.jobkorea.co.kr"
+target="_blank">
+아파트 경리
 </a>
+
+<a class="btn jobkorea"
+href="https://www.jobkorea.co.kr"
+target="_blank">
+사무보조
+</a>
+</div>
 </div>
 
 <div class="card">
 <h2>③ 사람인</h2>
-<a class="btn" href="https://www.saramin.co.kr" target="_blank">
-사람인
+
+<div class="button-group">
+<a class="btn saramin"
+href="https://www.saramin.co.kr"
+target="_blank">
+아파트 경리
 </a>
+
+<a class="btn saramin"
+href="https://www.saramin.co.kr"
+target="_blank">
+사무보조
+</a>
+</div>
 </div>
 
 <div class="card">
 <h2>④ 워크넷</h2>
-<a class="btn" href="https://www.work24.go.kr" target="_blank">
-워크넷
+
+<div class="button-group">
+<a class="btn worknet"
+href="https://www.work24.go.kr"
+target="_blank">
+아파트 경리
 </a>
+
+<a class="btn worknet"
+href="https://www.work24.go.kr"
+target="_blank">
+사무보조
+</a>
+</div>
+</div>
+
+<div class="info">
+
+<h2>📌 우선 검색 키워드</h2>
+
+<ul>
+<li>아파트 경리</li>
+<li>관리사무소 경리</li>
+<li>회계경리</li>
+<li>사무보조</li>
+<li>행정사무</li>
+</ul>
+
+<h2>📌 우선 확인 지역</h2>
+
+<ul>
+<li>운정동</li>
+<li>야당동</li>
+<li>목동동</li>
+<li>산내동</li>
+<li>동패동</li>
+<li>파주시</li>
+</ul>
+
+</div>
+
+<div class="footer">
+운정 아파트 경리 · 사무보조 취업 대시보드
+</div>
+
 </div>
 
 </body>
