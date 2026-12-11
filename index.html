@@ -2,80 +2,192 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>운정 경리 채용 대시보드</title>
 
 <style>
 body{
-font-family:Arial,sans-serif;
-background:#f4f6f9;
-margin:0;
-padding:15px;
+    font-family:'Malgun Gothic',sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
 }
 
 h1{
-text-align:center;
-color:#03c75a;
+    text-align:center;
+    color:#03c75a;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:30px;
 }
 
 .card{
-background:white;
-padding:15px;
-border-radius:12px;
-margin-bottom:12px;
-box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    background:#fff;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
 }
 
-a{
-display:block;
-text-decoration:none;
-background:#03c75a;
-color:white;
-padding:10px;
-margin-top:10px;
-border-radius:8px;
-text-align:center;
+.card h2{
+    margin-top:0;
+    color:#222;
+}
+
+.card p{
+    color:#666;
+    line-height:1.6;
+}
+
+.btn{
+    display:block;
+    text-align:center;
+    background:#03c75a;
+    color:white;
+    text-decoration:none;
+    padding:14px;
+    border-radius:10px;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:#02ae4e;
+}
+
+.info{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.info h2{
+    margin-top:0;
+}
+
+ul{
+    line-height:1.9;
+}
+
+.footer{
+    text-align:center;
+    color:#777;
+    margin-top:25px;
+    font-size:14px;
 }
 </style>
-</head>
 
+</head>
 <body>
 
+<div class="container">
+
 <h1>🏢 운정 경리 채용 대시보드</h1>
-
-<div class="card">
-<h3>워크넷</h3>
-<p>파주시 경리·사무보조 채용 검색</p>
-<a href="https://www.work24.go.kr" target="_blank">
-바로가기
-</a>
+<div class="subtitle">
+파주시 · 운정신도시 · 야당동 · 목동동 경리/사무보조 채용정보
 </div>
 
 <div class="card">
-<h3>사람인</h3>
-<p>운정·야당·목동동 경리 채용</p>
-<a href="https://www.saramin.co.kr" target="_blank">
-바로가기
-</a>
+    <h2>① 대한주택관리사협회</h2>
+    <p>
+    아파트 관리사무소 경리, 서무, 회계, 행정직 채용정보 확인
+    </p>
+
+    <a class="btn"
+       href="https://www.khma.org"
+       target="_blank">
+       대한주택관리사협회 바로가기
+    </a>
 </div>
 
 <div class="card">
-<h3>잡코리아</h3>
-<p>아파트 경리 / 관리사무소</p>
-<a href="https://www.jobkorea.co.kr" target="_blank">
-바로가기
-</a>
+    <h2>② 잡코리아</h2>
+    <p>
+    아파트 경리, 관리사무소 직원, 회계경리 채용정보 확인
+    </p>
+
+    <a class="btn"
+       href="https://www.jobkorea.co.kr"
+       target="_blank">
+       잡코리아 바로가기
+    </a>
 </div>
 
 <div class="card">
-<h3>오늘 확인할 키워드</h3>
+    <h2>③ 사람인</h2>
+    <p>
+    운정동 · 야당동 · 목동동 · 파주시 경리 채용공고 확인
+    </p>
+
+    <a class="btn"
+       href="https://www.saramin.co.kr"
+       target="_blank">
+       사람인 바로가기
+    </a>
+</div>
+
+<div class="card">
+    <h2>④ 워크넷</h2>
+    <p>
+    파주시 경리, 사무보조, 회계경리 채용정보 확인
+    </p>
+
+    <a class="btn"
+       href="https://www.work24.go.kr"
+       target="_blank">
+       워크넷 바로가기
+    </a>
+</div>
+
+<div class="info">
+
+<h2>📌 우선 검색 키워드</h2>
+
 <ul>
 <li>아파트 경리</li>
 <li>관리사무소 경리</li>
+<li>회계경리</li>
 <li>사무보조</li>
 <li>경리주임</li>
-<li>회계경리</li>
+<li>행정사무</li>
 </ul>
+
+<h2>📌 우선 확인 지역</h2>
+
+<ul>
+<li>운정동</li>
+<li>야당동</li>
+<li>목동동</li>
+<li>산내동</li>
+<li>동패동</li>
+<li>파주시</li>
+</ul>
+
+<h2>📌 추천 확인 시간</h2>
+
+<ul>
+<li>오전 08:00</li>
+<li>오후 12:00</li>
+<li>오후 18:00</li>
+<li>오후 22:00</li>
+</ul>
+
+</div>
+
+<div class="footer">
+운정 아파트 경리 · 사무보조 취업용 개인 대시보드
+</div>
+
 </div>
 
 </body>
