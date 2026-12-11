@@ -4,13 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>운정 경리·서무 채용 대시보드</title>
+<title>파주·고양·김포 경리·서무 채용 대시보드</title>
 
-<meta name="description"
-content="운정신도시 경리 및 서무 채용 정보를 한눈에 확인하는 취업 대시보드">
-
-<meta name="keywords"
-content="운정 경리, 운정 서무, 파주 경리 채용, 파주 서무 채용">
+<meta name="description" content="파주, 고양, 김포 지역의 경리·서무 채용정보를 빠르게 검색하는 취업 대시보드">
 
 <style>
 
@@ -33,25 +29,23 @@ body{
 h1{
     text-align:center;
     color:#03c75a;
-    font-size:42px;
+    font-size:40px;
     margin-bottom:10px;
 }
 
 .subtitle{
     text-align:center;
     color:#666;
-    font-size:18px;
+    margin-bottom:10px;
 }
 
 .update-date{
     text-align:center;
     color:#888;
-    margin:10px 0 30px;
+    margin-bottom:25px;
 }
 
-.card,
-.today,
-.info{
+.card{
     background:#fff;
     border-radius:18px;
     padding:25px;
@@ -64,17 +58,27 @@ h1{
     border:2px solid #ffd54f;
 }
 
-.today h2{
-    margin-top:0;
-    color:#f57c00;
+.search-wrap{
+    display:flex;
+    gap:10px;
 }
 
 .search-box{
-    width:100%;
+    flex:1;
     padding:18px;
     border:3px solid #03c75a;
     border-radius:50px;
     font-size:18px;
+}
+
+.search-btn{
+    background:#03c75a;
+    color:white;
+    border:none;
+    border-radius:50px;
+    padding:0 25px;
+    font-size:18px;
+    cursor:pointer;
 }
 
 .button-group{
@@ -87,29 +91,38 @@ h1{
     flex:1;
     text-decoration:none;
     text-align:center;
-    color:#fff;
-    font-weight:bold;
     padding:14px;
     border-radius:12px;
-    transition:.2s;
-}
-
-.btn:hover{
-    opacity:.9;
-    transform:translateY(-2px);
-}
-
-.khma{background:#233f7a;}
-.jobkorea{background:#1565c0;}
-.saramin{background:#13c3b3;}
-.worknet{background:#f28c00;}
-.naver{background:#03c75a;}
-
-.stats{
-    text-align:center;
-    font-size:30px;
-    color:#03c75a;
+    color:white;
     font-weight:bold;
+    border:none;
+    cursor:pointer;
+}
+
+.naver{
+    background:#03c75a;
+}
+
+.khma{
+    background:#233f7a;
+}
+
+.jobkorea{
+    background:#1565c0;
+}
+
+.saramin{
+    background:#13c3b3;
+}
+
+.worknet{
+    background:#f28c00;
+}
+
+.checklist label{
+    display:block;
+    margin-bottom:10px;
+    font-size:17px;
 }
 
 .footer{
@@ -118,22 +131,18 @@ h1{
     margin-top:30px;
 }
 
-ul li{
-    margin-bottom:8px;
-}
-
 @media(max-width:768px){
 
 h1{
-    font-size:30px;
+    font-size:28px;
+}
+
+.search-wrap{
+    flex-direction:column;
 }
 
 .button-group{
     flex-direction:column;
-}
-
-.btn{
-    width:100%;
 }
 
 }
@@ -145,10 +154,10 @@ h1{
 
 <div class="container">
 
-<h1>🏢 운정 경리·서무 채용 대시보드</h1>
+<h1>🏢 파주·고양·김포 경리·서무 채용 대시보드</h1>
 
 <div class="subtitle">
-파주시 · 운정신도시 · 야당동 · 목동동 · 산내동
+파주 · 고양 · 김포 아파트 경리 · 서무 취업 정보
 </div>
 
 <div id="todayDate" class="update-date"></div>
@@ -157,165 +166,78 @@ h1{
 
 <h2>📊 오늘의 취업 체크</h2>
 
-<div class="stats">
-경리 · 서무 채용 사이트 4곳
-</div>
+<div class="checklist">
 
-<p style="text-align:center;color:#666;">
-매일 확인하여 최신 채용공고를 놓치지 마세요.
-</p>
+<label><input type="checkbox"> 대한주택관리사협회 확인</label>
+<label><input type="checkbox"> 잡코리아 확인</label>
+<label><input type="checkbox"> 사람인 확인</label>
+<label><input type="checkbox"> 워크넷 확인</label>
+
+</div>
 
 </div>
 
 <div class="card">
 
-<h2 style="color:#03c75a;">🔎 빠른 채용 검색</h2>
+<h2>🔎 빠른 채용 검색</h2>
+
+<div class="search-wrap">
 
 <input
 type="text"
+id="searchBox"
 class="search-box"
-placeholder="검색 추천 : 경리, 서무, 회계, 총무">
+placeholder="예: 파주 경리, 고양 서무">
+
+<button
+class="search-btn"
+onclick="goSearch()">
+검색
+</button>
+
+</div>
 
 </div>
 
 <div class="card">
 
-<h2>🚀 빠른 검색 바로가기</h2>
+<h2>🚀 원클릭 검색</h2>
 
 <div class="button-group">
 
-<a class="btn naver"
-href="https://search.naver.com/search.naver?query=운정+경리+채용"
-target="_blank">
-네이버 경리검색
-</a>
+<button class="btn naver" onclick="quickSearch('파주 아파트 경리')">파주 경리</button>
+<button class="btn naver" onclick="quickSearch('파주 아파트 서무')">파주 서무</button>
 
-<a class="btn naver"
-href="https://search.naver.com/search.naver?query=운정+서무+채용"
-target="_blank">
-네이버 서무검색
-</a>
+<button class="btn naver" onclick="quickSearch('고양 아파트 경리')">고양 경리</button>
+<button class="btn naver" onclick="quickSearch('고양 아파트 서무')">고양 서무</button>
+
+<button class="btn naver" onclick="quickSearch('김포 아파트 경리')">김포 경리</button>
+<button class="btn naver" onclick="quickSearch('김포 아파트 서무')">김포 서무</button>
 
 </div>
 
 </div>
 
-<div class="today">
+<div class="card today">
 
-<h2>🔥 오늘 바로 확인</h2>
+<h2>🔥 채용 사이트 바로가기</h2>
 
 <div class="button-group">
 
-<a class="btn khma"
-href="https://www.khma.org"
-target="_blank">
+<a class="btn khma" href="https://www.khma.org" target="_blank">
 대한주택관리사협회
 </a>
 
-<a class="btn jobkorea"
-href="https://www.jobkorea.co.kr"
-target="_blank">
+<a class="btn jobkorea" href="https://www.jobkorea.co.kr" target="_blank">
 잡코리아
 </a>
 
-<a class="btn saramin"
-href="https://www.saramin.co.kr"
-target="_blank">
+<a class="btn saramin" href="https://www.saramin.co.kr" target="_blank">
 사람인
 </a>
 
-<a class="btn worknet"
-href="https://www.work24.go.kr"
-target="_blank">
+<a class="btn worknet" href="https://www.work24.go.kr" target="_blank">
 워크넷
-</a>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<h2>① 대한주택관리사협회</h2>
-
-<div class="button-group">
-
-<a class="btn khma"
-href="https://www.khma.org"
-target="_blank">
-경리 채용
-</a>
-
-<a class="btn khma"
-href="https://www.khma.org"
-target="_blank">
-서무 채용
-</a>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<h2>② 잡코리아</h2>
-
-<div class="button-group">
-
-<a class="btn jobkorea"
-href="https://www.jobkorea.co.kr"
-target="_blank">
-경리 채용
-</a>
-
-<a class="btn jobkorea"
-href="https://www.jobkorea.co.kr"
-target="_blank">
-서무 채용
-</a>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<h2>③ 사람인</h2>
-
-<div class="button-group">
-
-<a class="btn saramin"
-href="https://www.saramin.co.kr"
-target="_blank">
-경리 채용
-</a>
-
-<a class="btn saramin"
-href="https://www.saramin.co.kr"
-target="_blank">
-서무 채용
-</a>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<h2>④ 워크넷</h2>
-
-<div class="button-group">
-
-<a class="btn worknet"
-href="https://www.work24.go.kr"
-target="_blank">
-경리 채용
-</a>
-
-<a class="btn worknet"
-href="https://www.work24.go.kr"
-target="_blank">
-서무 채용
 </a>
 
 </div>
@@ -331,56 +253,96 @@ target="_blank">
 <a class="btn jobkorea"
 href="https://www.jobkorea.co.kr"
 target="_blank">
+
 이력서 작성
+
 </a>
 
 <a class="btn saramin"
 href="https://www.saramin.co.kr"
 target="_blank">
+
 자기소개서 작성
+
 </a>
 
 </div>
 
 </div>
 
-<div class="info">
+<div class="card">
 
-<h2>📌 우선 검색 키워드</h2>
+<h2>📌 추천 검색어</h2>
 
 <ul>
-<li>경리</li>
-<li>서무</li>
-<li>회계</li>
+<li>아파트 경리</li>
+<li>아파트 서무</li>
+<li>관리사무소 경리</li>
+<li>관리사무소 서무</li>
 <li>회계경리</li>
-<li>총무</li>
 <li>행정사무</li>
+<li>총무</li>
 <li>사무보조</li>
-</ul>
-
-<h2>📌 우선 확인 지역</h2>
-
-<ul>
-<li>운정동</li>
-<li>야당동</li>
-<li>목동동</li>
-<li>산내동</li>
-<li>동패동</li>
-<li>파주시</li>
 </ul>
 
 </div>
 
 <div class="footer">
-운정 경리·서무 취업 대시보드
+
+파주 · 고양 · 김포 경리·서무 취업 대시보드
+
 </div>
 
 </div>
 
 <script>
+
 document.getElementById("todayDate").innerText =
 "업데이트 : " +
 new Date().toLocaleDateString("ko-KR");
+
+function goSearch(){
+
+    const keyword =
+    document.getElementById("searchBox").value.trim();
+
+    if(keyword === ""){
+
+        alert("검색어를 입력하세요.");
+
+        return;
+
+    }
+
+    const url =
+    "https://search.naver.com/search.naver?query=" +
+    encodeURIComponent(keyword + " 채용");
+
+    window.open(url,"_blank");
+
+}
+
+function quickSearch(keyword){
+
+    const url =
+    "https://search.naver.com/search.naver?query=" +
+    encodeURIComponent(keyword + " 채용");
+
+    window.open(url,"_blank");
+
+}
+
+document.getElementById("searchBox")
+.addEventListener("keypress",function(e){
+
+    if(e.key === "Enter"){
+
+        goSearch();
+
+    }
+
+});
+
 </script>
 
 </body>
