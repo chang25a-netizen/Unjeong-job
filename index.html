@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>파주·고양·김포 아파트 경리·서무 채용 대시보드</title>
+<title>파주·고양·김포 아파트 경리·서무 채용</title>
 
 <meta name="description"
-content="파주, 고양, 김포 지역 아파트 경리 및 서무 채용정보를 빠르게 확인하는 대한주택관리사협회 기반 대시보드">
+content="대한주택관리사협회 경기도회 아파트 경리·서무 채용공고 빠른 확인">
 
 <style>
+
 *{
     box-sizing:border-box;
 }
@@ -17,122 +18,96 @@ content="파주, 고양, 김포 지역 아파트 경리 및 서무 채용정보�
 body{
     margin:0;
     padding:20px;
-    background:#f4f6f9;
     font-family:'Malgun Gothic',sans-serif;
+    background:#f4f6f9;
 }
 
 .container{
-    max-width:1100px;
+    max-width:1000px;
     margin:auto;
 }
 
-h1{
+.hero{
+    background:#03c75a;
+    color:white;
+    padding:30px;
+    border-radius:20px;
     text-align:center;
-    color:#03c75a;
-    font-size:38px;
-    margin-bottom:10px;
+    margin-bottom:20px;
 }
 
-.subtitle{
-    text-align:center;
-    color:#777;
-    margin-bottom:10px;
+.hero h1{
+    margin:0;
+    font-size:36px;
 }
 
-.update-date{
-    text-align:center;
-    color:#999;
-    margin-bottom:25px;
+.hero p{
+    margin-top:10px;
 }
 
 .card{
     background:white;
-    padding:24px;
-    border-radius:18px;
+    border-radius:20px;
+    padding:25px;
     margin-bottom:20px;
-    box-shadow:0 2px 8px rgba(0,0,0,.08);
-}
-
-.khma-main{
-    background:#233f7a;
-    color:white;
-}
-
-.button-group{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
 }
 
 .btn{
-    flex:1;
-    min-width:160px;
-    text-decoration:none;
+    display:block;
+    width:100%;
     text-align:center;
-    color:white;
-    padding:14px;
-    border-radius:12px;
-    font-weight:bold;
-    border:none;
-    cursor:pointer;
-}
-
-.khma{
+    padding:18px;
     background:#233f7a;
+    color:white;
+    text-decoration:none;
+    border-radius:15px;
+    font-size:20px;
+    font-weight:bold;
 }
 
-.green{
-    background:#03c75a;
+.btn:hover{
+    opacity:.9;
 }
 
-.search-area{
-    display:flex;
+.quick{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
     gap:10px;
 }
 
-.search-box{
-    flex:1;
-    padding:16px;
-    border:3px solid #03c75a;
-    border-radius:50px;
-    font-size:18px;
-}
-
-.search-btn{
-    background:#03c75a;
+.quick button{
+    padding:14px;
     border:none;
     color:white;
-    padding:0 25px;
-    border-radius:50px;
+    border-radius:12px;
     font-weight:bold;
     cursor:pointer;
+    background:#03c75a;
 }
 
 ul li{
-    margin-bottom:8px;
+    margin-bottom:10px;
 }
 
 .footer{
-    margin-top:30px;
     text-align:center;
     color:#777;
+    margin-top:30px;
 }
 
 @media(max-width:768px){
 
-.search-area{
-    flex-direction:column;
+.quick{
+    grid-template-columns:1fr;
 }
 
-.button-group{
-    flex-direction:column;
-}
-
-h1{
+.hero h1{
     font-size:28px;
 }
 
 }
+
 </style>
 </head>
 
@@ -140,28 +115,28 @@ h1{
 
 <div class="container">
 
-<h1>🏢 아파트 경리·서무 채용 대시보드</h1>
+<div class="hero">
 
-<div class="subtitle">
-파주시 · 고양시 · 김포시
-</div>
-
-<div id="todayDate" class="update-date"></div>
-
-<div class="card khma-main">
-
-<h2>🔥 대한주택관리사협회 경기도회</h2>
+<h1>🏢 아파트 경리·서무 채용</h1>
 
 <p>
-파주 · 고양 · 김포 지역 채용공고 바로 확인
+파주 · 고양 · 김포
 </p>
 
-<a
-class="btn green"
-href="https://www.khma.org/gyeonggi/00943/01027/01035.web?sido=gyeonggi&sigungu=%EA%B3%A0%EC%96%91%EC%8B%9C%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC&sigungu=%EA%B9%80%ED%8F%AC%EC%8B%9C&sigungu=%ED%8C%8C%EC%A3%BC%EC%8B%9C&payType=&isEnd=N&stype=title&sstring=&jumpMenuGuideSido=&userPageUint=20&cpage=1"
+<div id="today"></div>
+
+</div>
+
+<div class="card">
+
+<h2>🔥 채용공고 바로가기</h2>
+
+<a class="btn"
+href="https://www.khma.org/gyeonggi/00943/01027/01035.web?sido=gyeonggi&sigungu=%EA%B3%A0%EC%96%91%EC%8B%9C%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC&sigungu=%EA%B9%80%ED%8F%AC%EC%8B%9C&sigungu=%ED%8C%8C%EC%A3%BC%EC%8B%9C&workGrade=%EA%B2%BD%EB%A6%AC%28%ED%9A%8C%EA%B3%84%29&workGrade=%EC%84%9C%EB%AC%B4%EC%A7%81&payType=&isEnd=N&stype=title&sstring=&jumpMenuGuideSido=&userPageUint=20&cpage=1"
 target="_blank">
 
-경기도회 채용게시판 열기
+대한주택관리사협회 경기도회
+(파주·고양·김포 경리·서무)
 
 </a>
 
@@ -169,83 +144,21 @@ target="_blank">
 
 <div class="card">
 
-<h2>🔍 게시판 검색</h2>
-
-<div class="search-area">
-
-<input
-type="text"
-id="searchBox"
-class="search-box"
-placeholder="예: 경리, 서무, 회계, 관리사무소">
-
-<button
-class="search-btn"
-onclick="khmaSearch()">
-
-검색
-
-</button>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<h2>🚀 원클릭 검색</h2>
-
-<div class="button-group">
-
-<button class="btn green"
-onclick="quickSearch('경리')">
-
-경리
-
-</button>
-
-<button class="btn green"
-onclick="quickSearch('서무')">
-
-서무
-
-</button>
-
-<button class="btn green"
-onclick="quickSearch('회계')">
-
-회계
-
-</button>
-
-<button class="btn green"
-onclick="quickSearch('관리사무소')">
-
-관리사무소
-
-</button>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<h2>📋 오늘의 취업 체크</h2>
-
-<label><input type="checkbox"> 대한주택관리사협회 확인</label><br><br>
+<h2>✅ 오늘의 취업 체크</h2>
 
 <label><input type="checkbox"> 신규 경리 공고 확인</label><br><br>
 
 <label><input type="checkbox"> 신규 서무 공고 확인</label><br><br>
 
-<label><input type="checkbox"> 이력서 수정</label>
+<label><input type="checkbox"> 지원서 제출</label><br><br>
+
+<label><input type="checkbox"> 이력서 업데이트</label>
 
 </div>
 
 <div class="card">
 
-<h2>📌 추천 검색어</h2>
+<h2>📌 추천 키워드</h2>
 
 <ul>
 
@@ -259,9 +172,9 @@ onclick="quickSearch('관리사무소')">
 
 <li>회계경리</li>
 
-<li>총무</li>
-
 <li>행정사무</li>
+
+<li>총무</li>
 
 <li>사무보조</li>
 
@@ -269,11 +182,29 @@ onclick="quickSearch('관리사무소')">
 
 </div>
 
+<div class="card">
+
+<h2>📍 채용 대상 지역</h2>
+
+<ul>
+
+<li>파주시</li>
+
+<li>고양시 일산서구</li>
+
+<li>김포시</li>
+
+</ul>
+
+</div>
+
 <div class="footer">
 
-대한주택관리사협회 경기도회 기반<br>
+대한주택관리사협회 경기도회<br>
 
-파주 · 고양 · 김포 아파트 경리·서무 채용 대시보드
+파주 · 고양 · 김포<br>
+
+경리(회계) · 서무직 전용 대시보드
 
 </div>
 
@@ -281,44 +212,9 @@ onclick="quickSearch('관리사무소')">
 
 <script>
 
-document.getElementById('todayDate').innerText =
+document.getElementById('today').innerHTML =
 '업데이트 : ' +
 new Date().toLocaleDateString('ko-KR');
-
-function khmaSearch(){
-
- const keyword =
- document.getElementById('searchBox').value.trim();
-
- if(keyword===''){
-   alert('검색어를 입력하세요.');
-   return;
- }
-
- const url =
- 'https://www.khma.org/gyeonggi/00943/01027/01035.web?sido=gyeonggi&sigungu=%EA%B3%A0%EC%96%91%EC%8B%9C%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC&sigungu=%EA%B9%80%ED%8F%AC%EC%8B%9C&sigungu=%ED%8C%8C%EC%A3%BC%EC%8B%9C&payType=&isEnd=N&stype=title&sstring='
- + encodeURIComponent(keyword);
-
- window.open(url,'_blank');
-}
-
-function quickSearch(keyword){
-
- const url =
- 'https://www.khma.org/gyeonggi/00943/01027/01035.web?sido=gyeonggi&sigungu=%EA%B3%A0%EC%96%91%EC%8B%9C%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC&sigungu=%EA%B9%80%ED%8F%AC%EC%8B%9C&sigungu=%ED%8C%8C%EC%A3%BC%EC%8B%9C&payType=&isEnd=N&stype=title&sstring='
- + encodeURIComponent(keyword);
-
- window.open(url,'_blank');
-}
-
-document.getElementById('searchBox')
-.addEventListener('keypress',function(e){
-
- if(e.key==='Enter'){
-   khmaSearch();
- }
-
-});
 
 </script>
 
