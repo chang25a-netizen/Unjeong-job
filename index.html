@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>파주·고양·김포 아파트 경리·서무 채용</title>
+<title>파주·고양·김포 아파트 경리·서무 채용 대시보드</title>
 
 <meta name="description"
-content="대한주택관리사협회 경기도회 아파트 경리·서무 채용공고 빠른 확인">
+content="대한주택관리사협회 경기도회 기반 파주, 고양, 김포 아파트 경리 및 서무 채용정보">
 
 <style>
 
@@ -43,6 +43,7 @@ body{
 
 .hero p{
     margin-top:10px;
+    margin-bottom:0;
 }
 
 .card{
@@ -66,44 +67,48 @@ body{
     font-weight:bold;
 }
 
-.btn:hover{
-    opacity:.9;
-}
-
-.quick{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:10px;
-}
-
-.quick button{
-    padding:14px;
-    border:none;
-    color:white;
-    border-radius:12px;
-    font-weight:bold;
-    cursor:pointer;
+.btn.green{
     background:#03c75a;
+    border:none;
+    cursor:pointer;
 }
 
-ul li{
+.notice{
+    background:#fff8e1;
+    border-left:6px solid #ff9800;
+}
+
+.notice-box{
+    font-size:18px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.checklist label{
+    display:block;
     margin-bottom:10px;
+    font-size:17px;
 }
 
 .footer{
     text-align:center;
     color:#777;
     margin-top:30px;
+    line-height:1.7;
+}
+
+ul li{
+    margin-bottom:8px;
 }
 
 @media(max-width:768px){
 
-.quick{
-    grid-template-columns:1fr;
-}
-
 .hero h1{
     font-size:28px;
+}
+
+.btn{
+    font-size:17px;
 }
 
 }
@@ -135,10 +140,34 @@ ul li{
 href="https://www.khma.org/gyeonggi/00943/01027/01035.web?sido=gyeonggi&sigungu=%EA%B3%A0%EC%96%91%EC%8B%9C%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC&sigungu=%EA%B9%80%ED%8F%AC%EC%8B%9C&sigungu=%ED%8C%8C%EC%A3%BC%EC%8B%9C&workGrade=%EA%B2%BD%EB%A6%AC%28%ED%9A%8C%EA%B3%84%29&workGrade=%EC%84%9C%EB%AC%B4%EC%A7%81&payType=&isEnd=N&stype=title&sstring=&jumpMenuGuideSido=&userPageUint=20&cpage=1"
 target="_blank">
 
-대한주택관리사협회 경기도회
+대한주택관리사협회 경기도회<br>
 (파주·고양·김포 경리·서무)
 
 </a>
+
+</div>
+
+<div class="card notice">
+
+<h2>🔔 신규 공고 확인</h2>
+
+<div id="noticeBox" class="notice-box">
+
+현재 최신 공고번호 : 5
+
+</div>
+
+<button
+class="btn green"
+onclick="saveCurrentPost()">
+
+현재 공고 저장
+
+</button>
+
+<p id="lastCheck"
+style="margin-top:15px;color:#666;">
+</p>
 
 </div>
 
@@ -146,13 +175,34 @@ target="_blank">
 
 <h2>✅ 오늘의 취업 체크</h2>
 
-<label><input type="checkbox"> 신규 경리 공고 확인</label><br><br>
+<div class="checklist">
 
-<label><input type="checkbox"> 신규 서무 공고 확인</label><br><br>
+<label>
+<input type="checkbox">
+ 대한주택관리사협회 확인
+</label>
 
-<label><input type="checkbox"> 지원서 제출</label><br><br>
+<label>
+<input type="checkbox">
+ 신규 경리 공고 확인
+</label>
 
-<label><input type="checkbox"> 이력서 업데이트</label>
+<label>
+<input type="checkbox">
+ 신규 서무 공고 확인
+</label>
+
+<label>
+<input type="checkbox">
+ 이력서 업데이트
+</label>
+
+<label>
+<input type="checkbox">
+ 지원서 제출
+</label>
+
+</div>
 
 </div>
 
@@ -163,19 +213,12 @@ target="_blank">
 <ul>
 
 <li>아파트 경리</li>
-
 <li>아파트 서무</li>
-
 <li>관리사무소 경리</li>
-
 <li>관리사무소 서무</li>
-
 <li>회계경리</li>
-
 <li>행정사무</li>
-
 <li>총무</li>
-
 <li>사무보조</li>
 
 </ul>
@@ -184,14 +227,12 @@ target="_blank">
 
 <div class="card">
 
-<h2>📍 채용 대상 지역</h2>
+<h2>📍 확인 지역</h2>
 
 <ul>
 
 <li>파주시</li>
-
 <li>고양시 일산서구</li>
-
 <li>김포시</li>
 
 </ul>
@@ -200,7 +241,7 @@ target="_blank">
 
 <div class="footer">
 
-대한주택관리사협회 경기도회<br>
+대한주택관리사협회 경기도회 기반<br>
 
 파주 · 고양 · 김포<br>
 
@@ -212,9 +253,76 @@ target="_blank">
 
 <script>
 
+const currentPostNo = 5;
+
 document.getElementById('today').innerHTML =
 '업데이트 : ' +
 new Date().toLocaleDateString('ko-KR');
+
+checkNewPost();
+
+function saveCurrentPost(){
+
+    localStorage.setItem(
+        'khmaPostNo',
+        currentPostNo
+    );
+
+    localStorage.setItem(
+        'khmaLastCheck',
+        new Date().toLocaleString('ko-KR')
+    );
+
+    updateLastCheck();
+
+    alert('현재 공고를 저장했습니다.');
+
+}
+
+function checkNewPost(){
+
+    const savedNo =
+    localStorage.getItem('khmaPostNo');
+
+    if(
+        savedNo &&
+        Number(savedNo) < currentPostNo
+    ){
+
+        document.getElementById(
+            'noticeBox'
+        ).innerHTML =
+        '🔔 신규 공고가 등록되었습니다!<br><br>' +
+        '이전 확인 : ' +
+        savedNo +
+        '번<br>' +
+        '현재 공고 : ' +
+        currentPostNo +
+        '번';
+
+    }
+
+    updateLastCheck();
+
+}
+
+function updateLastCheck(){
+
+    const last =
+    localStorage.getItem(
+        'khmaLastCheck'
+    );
+
+    if(last){
+
+        document.getElementById(
+            'lastCheck'
+        ).innerHTML =
+        '마지막 확인 : ' + last;
+
+    }
+
+}
 
 </script>
 
